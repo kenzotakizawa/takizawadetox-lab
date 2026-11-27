@@ -1,8 +1,40 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const siteName = 'Takizawa Detox Lab';
+const siteUrl = new URL('/', Astro.site).href;
+const organizationId = new URL('#organization', siteUrl).href;
+const description = 'ノイズを拭き取り、本質だけを残すツールをつくる個人開発ラボ。Webアプリ、Chrome拡張機能、技術記事を公開しています。';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: siteName,
+      url: siteUrl,
+      sameAs: [
+        'https://note.com/takizawadetox',
+        'https://zenn.dev/takizawadetox',
+        'https://qiita.com/kenzotakizawa',
+        'https://x.com/yousumikb',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('#website', siteUrl).href,
+      name: siteName,
+      url: siteUrl,
+      description,
+      inLanguage: 'ja',
+      publisher: { '@id': organizationId },
+    },
+  ],
+};
 ---
 
-<Layout title="Home">
+<Layout title="ノイズを、拭き取る。" description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <!-- ================= Hero ================= -->
   <section class="hero" id="hero">
     <canvas id="noise-canvas" class="noise-canvas" aria-hidden="true"></canvas>
