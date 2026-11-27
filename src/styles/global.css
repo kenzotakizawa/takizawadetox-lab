@@ -5,14 +5,14 @@
 
 :root {
   /* Colors — warm paper & herbal green */
-  --color-bg: #faf8f4;
-  --color-surface: #ffffff;
+  --color-bg: #f8f5ee;
+  --color-surface: #fffdf8;
   --color-text: #23221e;
-  --color-text-muted: #858176;
-  --color-border: #e8e4da;
+  --color-text-muted: #595d51;
+  --color-border: #dddccf;
   --color-accent: #3c7d5e;
-  --color-accent-soft: #e9f1ea;
-  --color-accent-ink: #2c5f47;
+  --color-accent-soft: #e9eee2;
+  --color-accent-ink: #285c42;
   --shadow-sm: 0 1px 2px rgba(35, 34, 30, 0.04), 0 2px 8px rgba(35, 34, 30, 0.04);
   --shadow-lg: 0 8px 20px rgba(35, 34, 30, 0.07), 0 24px 60px rgba(35, 34, 30, 0.08);
 
@@ -96,23 +96,6 @@ hr {
 }
 
 /* ================================
-   Scroll Reveal (site-wide)
-   ================================ */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s var(--ease-out),
-    transform 0.9s var(--ease-out);
-  transition-delay: var(--reveal-delay, 0s);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ================================
    Cursor follower (fine pointers only)
    ================================ */
 .cursor-dot {
@@ -152,11 +135,6 @@ hr {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .cursor-dot {
     display: none;
   }
@@ -178,7 +156,7 @@ hr {
   }
 
   .container {
-    padding: 0 var(--spacing-sm);
+    padding: 0 1rem;
   }
 
   body {
